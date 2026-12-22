@@ -5,9 +5,9 @@
 set -e
 VERSION="${1:-latest}"
 cd "$(dirname "$0")/.."
-REPORT="$(mktemp -t tizentube-audit).md"
+REPORT="$(mktemp "${TMPDIR:-/tmp}/tizentube-audit.XXXXXX")"
 
-git fetch -q origin stable
+git fetch -q origin stable tv
 status=0; OUT=$(python3 muse/check_release.py "$VERSION" "$REPORT") || status=$?
 echo "$OUT"
 [ "$status" -eq 2 ] && { echo "audit could not run; not proposing"; exit 2; }
@@ -25,6 +25,7 @@ fi
 git fetch -q https://github.com/reisxd/TizenTube.git "$COMMIT"
 git checkout -q -B "$BRANCH" origin/stable
 git merge -q --no-edit -X theirs "$COMMIT"   # our only source change is re-applied by tv-build.sh
+git show origin/tv:tv-build.sh > tv-build.sh   # build with the reviewed script from `tv`
 ./tv-build.sh stable
 git push -q origin "$BRANCH"
 
