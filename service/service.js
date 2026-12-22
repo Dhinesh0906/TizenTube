@@ -32,8 +32,8 @@ const apps = {
                     [
                         new tizen.ApplicationControlData("module", [JSON.stringify(
                             {
-                                moduleName: '@foxreis/tizentube',
-                                moduleType: 'npm',
+                                moduleName: 'Dhinesh0906/TizenTube@tv-1.15.2',
+                                moduleType: 'gh',
                                 args: launchData
                             }
                         )])
