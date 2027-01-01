@@ -10,7 +10,8 @@ REF="${1:?usage: tv-build.sh <ref, e.g. stable or tv-1.15.3> [tag]}"
 cd "$(dirname "$0")"
 
 # Casting from a phone launches the module by name; point it at the same ref the TV loads
-sed -i '' -E "s#moduleName: '[^']*'#moduleName: 'Dhinesh0906/TizenTube@$REF'#; s#moduleType: '[^']*'#moduleType: 'gh'#" service/service.js
+# (perl -pi works the same on macOS and Linux, unlike sed -i)
+perl -pi -e "s#moduleName: '[^']*'#moduleName: 'Dhinesh0906/TizenTube\@$REF'#; s#moduleType: '[^']*'#moduleType: 'gh'#" service/service.js
 
 (cd mods && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm run -s build)
 (cd service && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npx rollup -c rollup.config.js --silent)
